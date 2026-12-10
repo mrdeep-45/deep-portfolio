@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@source "../../storage/framework/views/*.php";
+@source "../**/*.blade.php";
+@source "../**/*.js";
+
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Instrument Sans", ui-sans-serif, sans-serif;
+
+  --color-paper: #fbf9f5;
+  --color-sheet: #ffffff;
+  --color-ink: #121826;
+  --color-muted: #5b6478;
+  --color-rule: #e6e2d8;
+  --color-cobalt: #3b5bff;
+  --color-cobalt-dark: #2642d8;
+  --color-signal: #f59e0b;
+  --color-won: #10b981;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { @apply bg-paper text-ink font-sans antialiased; }
+  :focus-visible { outline: 3px solid var(--color-cobalt); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: var(--color-signal); color: var(--color-ink); }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-5 py-3 text-[0.95rem] font-semibold transition-colors;
+  }
+  .btn-primary { @apply bg-cobalt text-white hover:bg-cobalt-dark; }
+  .btn-quiet   { @apply border border-ink/20 text-ink hover:border-ink hover:bg-sheet; }
+
+  .section-title {
+    @apply font-display text-3xl font-semibold tracking-tight text-balance sm:text-4xl;
+  }
+
+  .field {
+    @apply w-full rounded-lg border border-rule bg-paper px-4 py-3 text-[0.95rem] text-ink placeholder:text-muted/70 focus:border-cobalt;
+  }
+
+  /* Subtle aesthetic dot-grid background */
+  .sheet-grid {
+    background-image: radial-gradient(var(--color-ink) 1px, transparent 1px);
+    background-size: 26px 26px;
+    opacity: 0.055;
+  }
+
+  /* 3D perspective card hover */
+  .card-3d {
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transform-style: preserve-3d;
+  }
+  .card-3d:hover {
+    transform: perspective(900px) rotateX(2deg) rotateY(-2deg) translateY(-6px);
+  }
+}
+
+/* Smooth floating motions for 3D elements & badges */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(-10px) rotate(1.5deg); }
+}
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%      { transform: translateY(8px) rotate(-1.5deg); }
+}
+@keyframes blob-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(12px, -14px) scale(1.04); }
+}
+.animate-float         { animation: float 4.5s ease-in-out infinite; }
+.animate-float-delayed { animation: float-delayed 5.2s ease-in-out infinite; }
+.animate-blob          { animation: blob-drift 8s ease-in-out infinite; }
+
+/* The one orchestrated moment: a lead card moves from "In follow-up" to "Won". */
+@keyframes card-leave {
+  from { opacity: 1; max-height: 7rem; margin-bottom: .6rem; }
+  to   { opacity: 0; max-height: 0; margin-bottom: 0; padding-block: 0; border-width: 0; }
+}
+@keyframes card-arrive {
+  from { opacity: 0; max-height: 0; margin-top: 0; padding-block: 0; border-width: 0; }
+  to   { opacity: 1; max-height: 7rem; }
+}
+.card-leave  { animation: card-leave .7s ease-in-out 1.6s both; overflow: hidden; }
+.card-arrive { animation: card-arrive .7s ease-in-out 1.9s both; overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card-leave { display: none; }
+  .card-arrive { animation: none; }
+}
