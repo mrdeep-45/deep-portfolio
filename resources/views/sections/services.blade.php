@@ -15,10 +15,13 @@
         ];
     @endphp
 
-    <div class="mt-10 grid gap-6 md:grid-cols-3">
+    <div class="mt-10 grid gap-6 md:grid-cols-6">
         @foreach ($p['services'] as $index => $service)
-            @php $accent = $accents[$index % count($accents)]; @endphp
-            <article class="group flex flex-col justify-between rounded-3xl border border-rule bg-sheet p-7 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-lg {{ $accent['border'] }}">
+            @php
+                $accent = $accents[$index % count($accents)];
+                $span = $index < 3 ? 'md:col-span-2' : 'md:col-span-3';
+            @endphp
+            <article class="card-3d group flex flex-col justify-between rounded-3xl border border-rule bg-sheet p-7 shadow-xs transition-all duration-200 hover:shadow-xl {{ $accent['border'] }} {{ $span }}">
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="flex h-12 w-12 items-center justify-center rounded-2xl {{ $accent['bg'] }} {{ $accent['text'] }} font-display text-lg font-bold">

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>{{ $p['seo']['title'] }}</title>
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/logo.jpg') }}">
     <meta name="description" content="{{ $p['seo']['description'] }}">
     <link rel="canonical" href="{{ url('/') }}">
 
@@ -34,6 +35,11 @@
     </script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <script>
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
 </head>
 <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
@@ -57,5 +63,55 @@
             </svg>
         </a>
     @endif
+
+    <script>
+        document.getElementById('theme-toggle')?.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // Interactive 3D Tilt for Hero Card
+        const tiltCard = document.getElementById('hero-tilt-card');
+        if (tiltCard && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+            tiltCard.addEventListener('mousemove', (e) => {
+                const rect = tiltCard.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                tiltCard.style.transform = `rotateX(${(-y * 12).toFixed(2)}deg) rotateY(${(x * 12).toFixed(2)}deg)`;
+            });
+            tiltCard.addEventListener('mouseleave', () => {
+                tiltCard.style.transform = 'rotateX(0deg) rotateY(0deg)';
+            });
+        }
+
+        // Animated Stat Counters on Scroll
+        const counters = document.querySelectorAll('[data-count-target]');
+        if (counters.length && 'IntersectionObserver' in window) {
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    const el = entry.target;
+                    const raw = el.dataset.countTarget.trim();
+                    const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
+                    if (!match) return;
+                    const target = parseFloat(match[1]);
+                    const suffix = match[2] || '';
+                    const decimals = (match[1].split('.')[1] || '').length;
+                    const duration = 900;
+                    const start = performance.now();
+                    const step = (now) => {
+                        const progress = Math.min((now - start) / duration, 1);
+                        const eased = 1 - Math.pow(1 - progress, 3);
+                        el.textContent = (target * eased).toFixed(decimals) + suffix;
+                        if (progress < 1) requestAnimationFrame(step);
+                        else el.textContent = raw;
+                    };
+                    requestAnimationFrame(step);
+                    obs.unobserve(el);
+                });
+            }, { threshold: 0.3 });
+            counters.forEach((c) => observer.observe(c));
+        }
+    </script>
 </body>
 </html>

@@ -15,7 +15,7 @@
 <header class="sticky top-0 z-40 border-b border-rule/80 bg-paper/85 backdrop-blur-md">
     <div class="mx-auto flex h-18 max-w-6xl items-center justify-between px-5">
         <a href="#top" class="flex items-center gap-2.5 font-display text-xl font-bold tracking-tight">
-            <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-ink text-sm font-bold text-white shadow-sm">DR</span>
+            <img src="{{ asset('images/logo.jpg') }}" alt="{{ $p['name'] }} logo" class="h-10 w-10 rounded-xl object-cover shadow-sm">
             <span>{{ $p['name'] }}</span>
         </a>
 
@@ -25,7 +25,12 @@
             @endforeach
         </nav>
 
-        <div class="hidden md:block">
+        <div class="hidden items-center gap-2.5 md:flex">
+            <button id="theme-toggle" type="button" aria-label="Toggle night mode"
+                    class="flex h-10 w-10 items-center justify-center rounded-full border border-rule bg-sheet text-ink shadow-xs transition-colors hover:bg-paper">
+                <svg class="hidden h-4.5 w-4.5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                <svg class="block h-4.5 w-4.5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </button>
             <a href="#contact" class="btn btn-primary !rounded-full !px-5 !py-2.5 shadow-sm">Start a project</a>
         </div>
 

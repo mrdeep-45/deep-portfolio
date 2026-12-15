@@ -7,9 +7,9 @@
 
     @php
         $cardThemes = [
-            'from-indigo-50 via-white to-amber-50/60',
-            'from-amber-50/70 via-white to-emerald-50/60',
-            'from-emerald-50/60 via-white to-indigo-50/60',
+            'from-indigo-50 via-white to-amber-50/60 dark:from-slate-800/80 dark:via-slate-900 dark:to-indigo-950/60',
+            'from-amber-50/70 via-white to-emerald-50/60 dark:from-slate-800/80 dark:via-slate-900 dark:to-emerald-950/50',
+            'from-emerald-50/60 via-white to-indigo-50/60 dark:from-slate-800/80 dark:via-slate-900 dark:to-amber-950/40',
         ];
     @endphp
 
@@ -73,7 +73,7 @@
 
                     <ul class="mt-6 flex flex-wrap gap-1.5 border-t border-rule pt-4" aria-label="Technologies used">
                         @foreach ($project['stack'] as $tech)
-                            <li class="rounded-full bg-ink px-3 py-1 text-xs font-semibold text-white">{{ $tech }}</li>
+                            <li class="rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white dark:border dark:border-cobalt/30 dark:bg-cobalt/20 dark:text-sky-200">{{ $tech }}</li>
                         @endforeach
                     </ul>
                 </div>

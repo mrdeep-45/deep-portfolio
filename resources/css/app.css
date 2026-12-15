@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source "../../storage/framework/views/*.php";
 @source "../**/*.blade.php";
 @source "../**/*.js";
@@ -21,7 +23,14 @@
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
-  body { @apply bg-paper text-ink font-sans antialiased; }
+  html.dark {
+    --color-paper: #0b101b;
+    --color-sheet: #131b2e;
+    --color-ink: #f1f5f9;
+    --color-muted: #94a3b8;
+    --color-rule: #243047;
+  }
+  body { @apply bg-paper text-ink font-sans antialiased transition-colors duration-200; }
   :focus-visible { outline: 3px solid var(--color-cobalt); outline-offset: 3px; border-radius: 4px; }
   ::selection { background: var(--color-signal); color: var(--color-ink); }
 }
@@ -74,6 +83,45 @@
 .animate-float         { animation: float 4.5s ease-in-out infinite; }
 .animate-float-delayed { animation: float-delayed 5.2s ease-in-out infinite; }
 .animate-blob          { animation: blob-drift 8s ease-in-out infinite; }
+
+/* True 6-sided CSS 3D Cube */
+@keyframes spin-3d {
+  0%   { transform: rotateX(-18deg) rotateY(0deg); }
+  50%  { transform: rotateX(18deg) rotateY(180deg); }
+  100% { transform: rotateX(-18deg) rotateY(360deg); }
+}
+.cube-scene {
+  perspective: 900px;
+}
+.cube-3d {
+  width: 170px;
+  height: 170px;
+  position: relative;
+  transform-style: preserve-3d;
+  animation: spin-3d 14s linear infinite;
+}
+.cube-3d:hover {
+  animation-play-state: paused;
+}
+.cube-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 24px rgba(255, 255, 255, 0.15), 0 12px 32px rgba(15, 23, 42, 0.25);
+  backface-visibility: visible;
+}
+.cube-front  { transform: rotateY(0deg) translateZ(85px); }
+.cube-back   { transform: rotateY(180deg) translateZ(85px); }
+.cube-right  { transform: rotateY(90deg) translateZ(85px); }
+.cube-left   { transform: rotateY(-90deg) translateZ(85px); }
+.cube-top    { transform: rotateX(90deg) translateZ(85px); }
+.cube-bottom { transform: rotateX(-90deg) translateZ(85px); }
 
 /* The one orchestrated moment: a lead card moves from "In follow-up" to "Won". */
 @keyframes card-leave {

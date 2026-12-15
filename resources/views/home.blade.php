@@ -10,6 +10,9 @@
     @if ($testimonials->isNotEmpty())
         @include('sections.testimonials')
     @endif
+    @if ($posts->isNotEmpty())
+        @include('sections.blog')
+    @endif
     @include('sections.faq')
     @include('sections.contact')
 @endsection
